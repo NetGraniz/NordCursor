@@ -1,61 +1,34 @@
 # NordCursor
 
-**NordCursor** — компактная утилита для Windows, которая после заданного периода физической неактивности начинает плавно перемещать указатель мыши по небольшой окружности. Её задача — поддерживать активность курсора; в работающем режиме программа также запрашивает у Windows предотвращение автоматического перехода в сон и выключения дисплея.
+NordCursor is a compact Windows utility that gently moves the pointer in a small circle after a configurable period of physical inactivity. While enabled, it also asks Windows to prevent automatic sleep and display power-off.
 
 ![NordCursor Preview](NordCursor.png)
 
-## Возможности
+## Features
 
-- Автоматический запуск отслеживания неактивности после запуска скрипта (**режим включён по умолчанию**).
-- Задержка перед движением: **15 секунд, 30 секунд, 1 минута или 5 минут**; по умолчанию — **30 секунд**.
-- Радиус кругового движения: **1, 5 или 20 px**; по умолчанию — **5 px**.
-- Скорость: **Smooth, Normal, Fast**; по умолчанию — **Smooth**.
-- При возобновлении физической активности пользователя или обнаружении перемещения мыши извне автоматическое движение прекращается.
-- Кнопка **Pause / Resume** на панели и в системном трее.
-- Компактное окно **432 × 332 px** со скруглениями, голубыми обводками, glow-элементами и индикатором состояния.
-- При скрытии главного окна в трей утилита продолжает работать.
+- Monitoring starts automatically when the script launches.
+- Inactivity delays of 15 seconds, 30 seconds, 1 minute, or 5 minutes.
+- Movement radii of 1, 5, or 20 pixels.
+- Smooth, normal, and fast movement speeds.
+- Automatic stop when real user activity or external pointer movement is detected.
+- Pause and resume controls in both the window and system tray.
+- A compact control window that can remain hidden in the tray.
 
-## Требования и запуск
+## Requirements and use
 
-1. Установите [AutoHotkey v2](https://www.autohotkey.com/).
-2. Сохраните `NordCursor_Glow.ahk` в удобную папку.
-3. Запустите `.ahk` двойным щелчком.
-4. При необходимости настройте задержку, радиус и скорость — **отслеживание включено сразу**, отдельно нажимать «Старт» не нужно.
+1. Install [AutoHotkey v2](https://www.autohotkey.com/).
+2. Download `NordCursor_Glow.ahk`.
+3. Double-click the script.
+4. Adjust the delay, radius, and speed if needed; monitoring is enabled immediately.
 
-Отрисовка интерфейса работает через системный **GDI+**; сторонние графические библиотеки не требуются.
+The interface uses the Windows GDI+ API and requires no third-party graphics library. The default delay is 30 seconds, the default radius is 5 pixels, and the default speed is Smooth.
 
-## Параметры
+## Important behaviour
 
-| Поле в программе | Значения | По умолчанию |
-| --- | --- | --- |
-| `Start after inactivity` | 15 sec · 30 sec · 1 min · 5 min | 30 sec |
-| `Movement radius` | 1 px · 5 px · 20 px | 5 px |
-| `Speed` | Smooth · Normal · Fast | Smooth |
+While active, NordCursor calls `SetThreadExecutionState` to request that Windows keep the system and display awake. This request is independent of pointer movement and is removed when the utility is paused or closed.
 
-После истечения периода физической неактивности программа запоминает положение указателя и начинает двигать его по небольшой окружности. Проверка бездействия и шаг движения выполняются таймерами с периодом примерно 40 мс.
+Changing the delay or radius stops automatic movement and restarts the inactivity timer. Settings are not persisted between launches. Pause the utility in games, graphics editors, remote-desktop sessions, or any workflow where pointer position matters. Corporate policies and third-party locking software may still override its requests.
 
-## Управление
+The included `NordCursor_Transparent.ico` is optional and is not assigned automatically. The repository contains the AutoHotkey source, not a standalone EXE.
 
-| Элемент | Действие |
-| --- | --- |
-| **Pause / Resume** | Выключает или снова включает работу NordCursor. |
-| **Статус** | Показывает ожидание неактивности, движение курсора или паузу. |
-| **—** | Сворачивает окно. |
-| **×** | Скрывает окно в системный трей; не завершает программу. |
-| **Трей → Open NordCursor** | Открывает окно. |
-| **Трей → Pause / Resume** | Переключает работу без открытия окна. |
-| **Трей → Exit** | Полностью завершает утилиту. |
-
-## Важное поведение
-
-В активном состоянии программа вызывает Windows API `SetThreadExecutionState` с флагами, запрашивающими предотвращение автоматического сна системы и выключения экрана. **Это действие независимо от движения курсора**: даже пока движение ещё не началось, запрос уже действует. При паузе или завершении запрос снимается.
-
-При изменении задержки или радиуса автоматическое движение останавливается и отсчёт начинается заново. Изменение скорости обновляет темп движения. Значения настроек **не сохраняются между перезапусками**.
-
-Для игр, графических редакторов, удалённых рабочих столов и других приложений, где важно неподвижное положение курсора, используйте паузу. Программа не гарантирует, что корпоративные политики и сторонние механизмы блокировки экрана будут изменены.
-
-Иконка `NordCursor_Transparent.ico` доступна как отдельный ресурс, **но текущий `.ahk` не назначает её автоматически**. Для запуска скрипта требуется AutoHotkey v2; автономный `.exe` не входит в комплект.
-
-## Состав
-
-`NordCursor_Glow.ahk` — исходный код приложения; `README.md` — инструкция; `CHANGELOG.md` — история подтверждённых изменений. При необходимости добавьте `NordCursor_Transparent.ico` для оформления сборки или ярлыка.
+Licensed under the MIT License. See [LICENSE.txt](LICENSE.txt).
